@@ -1,0 +1,56 @@
+# Builds the site, checks it, and deploys it to Cloudflare once the repository's
+# DEPLOY variable is `true`. It needs two secrets then: CLOUDFLARE_ACCOUNT_ID,
+# and CLOUDFLARE_API_TOKEN, made from the "Edit Cloudflare Workers" template.
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  # The versions, the mods and the docs come from other repositories. Until the
+  # next run the download buttons keep the previous launcher, which updates itself.
+  # In a public repository, GitHub stops this after 60 days without a commit.
+  schedule:
+    - cron: '43 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  ZOLA_VERSION: 0.23.6
+  ZOLA_SHA256: 8f5132b3522412d04e395e0b25f6d68613ad272a873e54a2b3ebf664873024a4
+  WRANGLER_VERSION: 4.175.0
+
+jobs:
+  deploy:
+    if: github.event_name != 'schedule' || vars.DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - name: Install Zola
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/zola.tar.gz" "https://github.com/getzola/zola/releases/download/v$ZOLA_VERSION/zola-v$ZOLA_VERSION-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$ZOLA_SHA256  $RUNNER_TEMP/zola.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/zola"
+          tar -xzf "$RUNNER_TEMP/zola.tar.gz" -C "$RUNNER_TEMP/zola"
+          echo "$RUNNER_TEMP/zola" >> "$GITHUB_PATH"
+
+      # A second try, for when GitHub did not answer one of the build's reads.
+      - name: Build and check
+        run: |
+          build() { zola build && python3 tools/check.py; }
+          build || { sleep 30; build; }
+
+      - name: Deploy
+        if: vars.DEPLOY == 'true'
+        run: npx --yes "wrangler@$WRANGLER_VERSION" deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'

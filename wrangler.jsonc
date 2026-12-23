@@ -1,0 +1,13 @@
+{
+  // Cloudflare serves public/ as it is, with no code of ours: static files alone.
+  "name": "drh-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  // Only at its own address, not at a workers.dev one too.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "drhlauncher.com", "custom_domain": true }]
+}
