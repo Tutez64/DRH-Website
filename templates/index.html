@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# Read at build time; without them the page only loses the versions and the count, and its buttons open the releases page. #}
+{% set repo = config.extra.launcher_repo %}
+{% set launcher = load_data(url=repo ~ "/releases/latest/download/latest.json", format="json", required=false) %}
+{% set drh = load_data(url=config.extra.drh_repo ~ "/releases/latest/download/manifest.json", format="json", required=false) %}
+{% set index = load_data(url=config.extra.mods_index_data, format="json", required=false) %}
+{% if launcher %}{% set files = repo ~ "/releases/download/v" ~ launcher.version %}{% endif %}
+
+<section class="hero" id="download">
+  <div class="panel">
+    <div class="head">
+      <img src="/img/drh.avif" width="88" height="88" alt="">
+      <div>
+        <h1>Dungeon Rampage Haxe</h1>
+        <p>A smoother native port of Dungeon Rampage, with mods.</p>
+      </div>
+      <a class="discord" href="{{ config.extra.discord }}">{{ load_data(path="templates/icons/discord.svg", format="plain") | safe }}Discord</a>
+    </div>
+    <p class="lead">Get DRH Launcher: it installs the game, keeps it up to date, and adds the mods you pick.</p>
+    <div class="dl">
+      <a class="play" href="{% if launcher %}{{ files }}/DRH-Launcher_{{ launcher.version }}_x64-setup.exe{% else %}{{ repo }}/releases/latest{% endif %}">Windows<small>Installer, .exe</small></a>
+      <a class="play" href="{% if launcher %}{{ files }}/DRH-Launcher_{{ launcher.version }}_x86_64.AppImage{% else %}{{ repo }}/releases/latest{% endif %}">Linux<small>x86-64, .AppImage</small></a>
+      <a class="play" href="{% if launcher %}{{ files }}/DRH.Launcher_{{ launcher.version }}_universal.dmg{% else %}{{ repo }}/releases/latest{% endif %}">macOS<small>Universal, .dmg</small></a>
+    </div>
+    <p class="status">{% if launcher and drh %}Launcher {{ launcher.version }}, game {{ drh.version }}. {% endif %}You need to own
+      <a href="{{ config.extra.steam }}">Dungeon Rampage on Steam</a> and keep Steam open while playing.</p>
+  </div>
+</section>
+
+<section class="wrap why">
+  <h2>Why DRH?</h2>
+  <div class="three">
+    <div>
+      <h3>Better performance</h3>
+      <p>The official game can run poorly. DRH is a native build, and usually runs much better.</p>
+    </div>
+    <div>
+      <h3>No input delay</h3>
+      <p>DRH avoids the input delay issue of the official game, on the same servers.</p>
+    </div>
+    <div>
+      <h3>Mods</h3>
+      <p>A dungeon minimap, a party DPS meter, a chest opener: players make them, you choose yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mods">
+  <div class="wrap mods">
+    <div>
+      <h2>{% if index %}{{ index.entries | group_by(attribute="id") | length }} mods{% else %}Mods{% endif %} to choose from</h2>
+      <p>The launcher's Mods page lists the <a href="{{ config.extra.mods_index }}">DRH Mods Index</a>.
+        Each mod is reviewed before it is listed. The launcher installs what it needs and keeps it updated.</p>
+      <p>You can also install one from a zip or a GitHub repository.</p>
+      <p>Have an idea of your own? Start with
+        <a href="{{ config.extra.drh_repo }}/blob/master/docs/making-a-mod.md">Making a mod</a>.</p>
+    </div>
+    <picture>
+      <source media="(max-width: 40rem)" srcset="/img/launcher-mods-phone.avif" width="742" height="776">
+      <img src="/img/launcher-mods.avif" width="1888" height="1216" loading="lazy" decoding="async"
+        alt="The Mods page of DRH Launcher: a catalog of mods, each with its description, its author and its downloads.">
+    </picture>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>The rest of the launcher</h2>
+  <div class="pages">
+    <article>
+      <h3>{{ load_data(path="templates/icons/home.svg", format="plain") | safe }}Home</h3>
+      <p>Installs, updates, and starts DRH, warns you if Steam is not running, and shows how many people are playing.</p>
+    </article>
+    <article>
+      <h3>{{ load_data(path="templates/icons/options.svg", format="plain") | safe }}Options</h3>
+      <p>Recommended launch options, or your own, with a pre-launch command and environment variables.</p>
+    </article>
+    <article>
+      <h3>{{ load_data(path="templates/icons/versions.svg", format="plain") | safe }}Versions</h3>
+      <p>Every release and its changelog, older versions to go back to, and previews if you turn them on.</p>
+    </article>
+    <article>
+      <h3>{{ load_data(path="templates/icons/settings.svg", format="plain") | safe }}Settings</h3>
+      <p>The logs of the launcher and of your game sessions, to find out what went wrong.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>Install</h2>
+  <div class="three os">
+    <article>
+      <h3>Windows</h3>
+      <p>Run the <code>.exe</code> installer.</p>
+      <p>If a SmartScreen window appears, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    </article>
+    <article>
+      <h3>Linux</h3>
+      <p>Open the <code>.AppImage</code>, and choose <b>Install</b> when prompted.</p>
+      <p>If it does not open, make it executable first: <code>chmod +x DRH-Launcher_*.AppImage</code></p>
+    </article>
+    <article>
+      <h3>macOS</h3>
+      <p>Open the <code>.dmg</code> and drag <b>DRH Launcher.app</b> to <b>Applications</b>.</p>
+      <p>If Gatekeeper blocks it, right-click it and choose <b>Open</b>, or allow it in
+        <b>System Settings &gt; Privacy &amp; Security</b>.</p>
+    </article>
+  </div>
+  <p class="then">Then open DRH Launcher, click <b>Install DRH</b>, and click <b>Play</b>.</p>
+</section>
+
+<section class="wrap">
+  <div class="community">
+    <div>
+      <h2>Community</h2>
+      <p>Talk about DRH and its mods, get told of updates, and see occasional previews.</p>
+    </div>
+    <a class="discord" href="{{ config.extra.discord }}">{{ load_data(path="templates/icons/discord.svg", format="plain") | safe }}Join the Discord server</a>
+  </div>
+</section>
+{% endblock content %}

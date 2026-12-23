@@ -1,0 +1,16 @@
+base_url = "https://drhlauncher.com"
+title = "DRH Launcher"
+description = "Dungeon Rampage Haxe is a smoother native port of Dungeon Rampage for Windows, Linux, and macOS, with mods. DRH Launcher installs it, updates it, and starts it."
+default_language = "en"
+
+minify_html = true
+compile_sass = false
+build_search_index = false
+
+[extra]
+launcher_repo = "https://github.com/Tutez64/DRH-Launcher"
+drh_repo = "https://github.com/Tutez64/Dungeon-Rampage-Haxe"
+mods_index = "https://github.com/Tutez64/DRH-Mods-Index"
+mods_index_data = "https://tutez64.github.io/DRH-Mods-Index/index.json"
+discord = "https://discord.gg/VvWbNspZrQ"
+steam = "https://store.steampowered.com/app/3053950/Dungeon_Rampage/"

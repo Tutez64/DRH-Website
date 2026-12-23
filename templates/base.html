@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dungeon Rampage Haxe and DRH Launcher{% endblock title %}</title>
+<meta name="description" content="{{ config.description }}">
+<meta name="theme-color" content="#121116">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ config.base_url }}/">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="Dungeon Rampage Haxe and DRH Launcher">
+<meta property="og:description" content="{{ config.description }}">
+<meta property="og:image" content="{{ config.base_url }}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="preload" href="/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/text-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+{{ load_data(path="templates/style.css", format="plain") | safe }}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/launcher.avif" width="32" height="32" alt="">DRH Launcher</a>
+    <nav>
+      <a href="/#download">Download</a>
+      <a href="/#mods">Mods</a>
+      <a href="/#install">Install</a>
+      <a href="{{ config.extra.launcher_repo }}">GitHub</a>
+      <a href="{{ config.extra.discord }}">Discord</a>
+    </nav>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock content %}
+</main>
+<footer>
+  <div class="wrap">
+    <p>Free software under the GPL-3.0 license:
+      <a href="{{ config.extra.drh_repo }}">Dungeon Rampage Haxe</a>,
+      <a href="{{ config.extra.launcher_repo }}">DRH Launcher</a>.</p>
+    <p>A community project, not affiliated with the developers or the publisher of Dungeon Rampage.</p>
+  </div>
+</footer>
+</body>
+</html>
