@@ -93,7 +93,7 @@ article svg { width: 1.4rem; height: 1.4rem; color: var(--warm); flex: none; }
 .community .discord:hover { background: #5a5299; }
 
 footer { padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--divider); background: var(--side); color: var(--support); font-size: .95rem; }
-footer p { margin-bottom: .25rem; }
+footer p { margin-bottom: .5rem; max-width: 52rem; }
 
 @media (max-width: 60rem) {
   .mods { grid-template-columns: minmax(0, 1fr); }
