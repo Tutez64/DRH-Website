@@ -12,15 +12,17 @@ zola build   # output in public/
 ```
 
 The build reads the launcher's `latest.json`, DRH's `manifest.json` and the
-mods index, for the download links, the versions and the number of mods. The
-site has to be rebuilt after a release of either.
+mods index, for the download links, the versions and the number of mods, and
+the docs from the repositories they are written in (`content/docs/`): it fails
+if it cannot read one of those. The site has to be rebuilt after any of them
+changed.
 
 ## Budget
 
 - No JavaScript.
 - No request to another origin while a page loads.
-- CSS inlined in the page (`templates/style.css`), pictures in AVIF or SVG.
-- Less than 50 kB transferred before scrolling on a desktop, 110 kB for the whole page.
+- CSS inlined in the pages (`templates/*.css`), pictures in AVIF or SVG.
+- For the home page, less than 50 kB transferred before scrolling on a desktop, 110 kB in all.
 
 ## Look
 

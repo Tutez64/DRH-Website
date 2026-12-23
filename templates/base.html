@@ -1,16 +1,18 @@
 <!doctype html>
+{% if page is defined %}{% set title = page.title ~ " - DRH" %}{% set about = page.description %}{% set path = page.path %}
+{% else %}{% set title = "Dungeon Rampage Haxe and DRH Launcher" %}{% set about = config.description %}{% set path = "/" %}{% endif %}
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Dungeon Rampage Haxe and DRH Launcher{% endblock title %}</title>
-<meta name="description" content="{{ config.description }}">
+<title>{% block title %}{{ title }}{% endblock title %}</title>
+<meta name="description" content="{{ about }}">
 <meta name="theme-color" content="#121116">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ config.base_url }}/">
+<meta property="og:url" content="{{ config.base_url }}{{ path }}">
 <meta property="og:site_name" content="{{ config.title }}">
-<meta property="og:title" content="Dungeon Rampage Haxe and DRH Launcher">
-<meta property="og:description" content="{{ config.description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ about }}">
 <meta property="og:image" content="{{ config.base_url }}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +22,7 @@
 <link rel="preload" href="/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/text-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-{{ load_data(path="templates/style.css", format="plain") | safe }}
+{{ load_data(path="templates/style.css", format="plain") | safe }}{% block style %}{% endblock style %}
 </style>
 </head>
 <body>
@@ -30,7 +32,7 @@
     <nav>
       <a href="/#download">Download</a>
       <a href="/#mods">Mods</a>
-      <a href="/#install">Install</a>
+      <a href="/docs/making-a-mod/">Docs</a>
       <a href="{{ config.extra.launcher_repo }}">GitHub</a>
       <a href="{{ config.extra.discord }}">Discord</a>
     </nav>

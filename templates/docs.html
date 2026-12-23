@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block style %}
+{{ load_data(path="templates/docs.css", format="plain") | safe }}
+{% endblock style %}
+
+{% block content %}
+{# The text stays in its own repository, read at build time: the build fails without it. #}
+{% set source = page.extra.repo ~ "/blob/master/" ~ page.extra.file %}
+{% set text = load_data(url="https://raw.githubusercontent.com/" ~ page.extra.repo ~ "/master/" ~ page.extra.file, format="plain") %}
+{% set docs = get_section(path="docs/_index.md") %}
+{# Links between the documents of the site stay on it, the others go to GitHub. #}
+{% set github = config.extra.drh_repo ~ "/blob/master/docs/" %}
+{% set text = text | replace(from="](modding.md", to="](" ~ github ~ "modding.md") %}
+{% for doc in docs.pages %}
+{% set_global text = text | replace(from="https://github.com/" ~ doc.extra.repo ~ "/blob/master/" ~ doc.extra.file, to=doc.path) %}
+{% endfor %}
+{% set html = text | markdown %}
+{% set parts = text | split(pat="\n## ") %}
+
+<div class="wrap docs">
+  <aside>
+    <nav class="pages-nav" aria-label="Docs">
+      {% for doc in docs.pages %}
+      <a href="{{ doc.path }}"{% if doc.path == page.path %} aria-current="page"{% endif %}>{{ doc.title }}</a>
+      {% endfor %}
+    </nav>
+    <nav class="toc" aria-label="On this page">
+      {% for part in parts %}{% if not loop.first %}
+      {% set title = part | split(pat="\n") | first | replace(from="`", to="") %}
+      {# GitHub's anchors drop the dots, Zola's turn them into dashes: the links of the text are GitHub's. #}
+      {% set anchor = title | replace(from=".", to="") | slugify %}
+      {% set_global html = html | replace(from='id="' ~ title | slugify ~ '"', to='id="' ~ anchor ~ '"') %}
+      <a href="#{{ anchor }}">{{ title }}</a>
+      {% for sub in part | split(pat="\n### ") %}{% if not loop.first %}
+      {% set name = sub | split(pat="\n") | first | replace(from="`", to="") %}
+      <a class="sub" href="#{{ name | slugify }}">{{ name }}</a>
+      {% endif %}{% endfor %}
+      {% endif %}{% endfor %}
+    </nav>
+  </aside>
+  <article class="text">
+    {{ html | safe }}
+    <p class="source">This page is <a href="https://github.com/{{ source }}">{{ page.extra.file }}</a> of {{ page.extra.repo }}.</p>
+  </article>
+</div>
+{% endblock content %}
