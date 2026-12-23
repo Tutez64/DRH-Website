@@ -24,16 +24,17 @@
 <style>
 {{ load_data(path="templates/style.css", format="plain") | safe }}{% block style %}{% endblock style %}
 </style>
+{% block script %}{% endblock script %}
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/launcher.avif" width="32" height="32" alt="">DRH Launcher</a>
+    <a class="brand" href="/" aria-label="DRH Launcher"><img src="/img/launcher.avif" width="32" height="32" alt=""><span>DRH Launcher</span></a>
     <nav>
       <a href="/#download">Download</a>
       <a href="/mods/"{% if path == "/mods/" %} aria-current="page"{% endif %}>Mods</a>
       <a href="/docs/making-a-mod/"{% if path is starting_with(pat="/docs/") %} aria-current="page"{% endif %}>Docs</a>
-      <a href="{{ config.extra.launcher_repo }}">GitHub</a>
+      <a class="wide" href="{{ config.extra.launcher_repo }}">GitHub</a>
       <a href="{{ config.extra.discord }}">Discord</a>
     </nav>
   </div>

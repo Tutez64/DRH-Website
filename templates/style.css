@@ -20,10 +20,11 @@
   --play: linear-gradient(100deg, #c22f24, #d4412a 55%, #ec6a32);
   --play-hover: linear-gradient(100deg, #d63a28, #e6522e 55%, #f8853f);
   --play-pressed: linear-gradient(100deg, #9f241c, #b23422 55%, #c9562a);
+  --top: 4rem;
   color-scheme: dark;
 }
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top) + 1.25rem); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 "DRH Text", Futura, "Century Gothic", system-ui, sans-serif; }
 .wrap { max-width: 72rem; margin: 0 auto; padding-inline: 1.25rem; }
 img, svg { display: block; max-width: 100%; }
@@ -38,11 +39,11 @@ p:last-child { margin-bottom: 0; }
 b { color: var(--title); font-weight: 600; }
 code { font: .88em ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; color: var(--title); overflow-wrap: anywhere; }
 
-.top { background: var(--side); border-bottom: 1px solid var(--divider); }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; padding-block: .8rem; }
+.top { position: sticky; top: 0; z-index: 2; background: var(--side); border-bottom: 1px solid var(--divider); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--top); }
 .brand { display: flex; align-items: center; gap: .65rem; color: var(--title); font: 1.1rem "DRH Title", "Arial Black", sans-serif; text-decoration: none; }
 .brand img { border-radius: 6px; }
-nav { display: flex; flex-wrap: wrap; margin-inline: -.75rem; }
+nav { display: flex; margin-inline: -.75rem; }
 nav a { padding: .4rem .75rem; border-radius: 7px; color: var(--muted); font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .12s; }
 .top [aria-current] { background: var(--pressed); color: var(--on-accent); }
 nav a:hover { background: var(--pressed); color: var(--on-accent); }
@@ -103,8 +104,10 @@ footer p { margin-bottom: .5rem; max-width: 52rem; }
   .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
-  nav { margin-inline: -.4rem; }
-  nav a { padding-inline: .4rem; font-size: .92rem; }
+  :root { --top: 3.4rem; }
+  .brand span, .top .wide { display: none; }
+  nav { margin-inline: -.5rem; }
+  nav a { padding-inline: .5rem; }
   .hero { min-height: 0; padding-block: 5.5rem 4rem; }
   .panel::before { width: 13rem; height: 13rem; top: -8rem; }
   h1 { font-size: clamp(1.35rem, 6.2vw, 2rem); }
