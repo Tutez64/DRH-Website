@@ -1,12 +1,15 @@
 .docs { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
 main > .docs { padding-block: 2rem 4rem; }
-aside { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-accent) transparent; }
+aside { position: sticky; top: calc(var(--top) + 1.5rem); align-self: start; max-height: calc(100vh - var(--top) - 3rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-accent) transparent; }
 aside nav { display: block; margin: 0; }
 aside a { display: block; }
 .pages-nav a { margin-bottom: .4rem; padding: .55rem .9rem; border: 1px solid transparent; border-left-width: 3px; }
 .pages-nav a[aria-current] { border-color: var(--border-accent); border-left-color: var(--warm); background: var(--pressed); color: var(--on-accent); }
-.toc { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--divider); }
-.toc a { padding: .2rem .9rem; font-size: .95rem; }
+/* A popover on a phone, open in the side elsewhere. */
+.here { display: none; }
+.toc { position: static; width: auto; margin-top: 1rem !important; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--divider); background: none; color: inherit; overflow: visible; }
+.toc a { padding: .2rem .9rem; border-left: 3px solid transparent; border-radius: 0 5px 5px 0; font-size: .95rem; }
+.toc a[aria-current] { border-left-color: var(--warm); background: var(--pressed); color: var(--on-accent); }
 .toc .sub { padding-left: 1.8rem; font-weight: 400; }
 
 .text { padding: 0; border: 0; border-radius: 0; background: none; }
@@ -26,14 +29,21 @@ aside a { display: block; }
 .text td { padding: .6rem .8rem; border-bottom: 1px solid var(--divider); color: var(--muted); vertical-align: top; }
 .text th:first-child, .text td:first-child { padding-left: 0; }
 .text th:nth-child(4), .text td:nth-child(4) { width: 50%; }
+.text td:nth-child(2):nth-last-child(3) code { white-space: nowrap; }
 .source { margin-top: 3rem !important; padding-top: 1rem; border-top: 1px solid var(--divider); color: var(--support); font-size: .95rem; }
 
 @media (max-width: 60rem) {
-  .docs { grid-template-columns: minmax(0, 1fr); }
-  aside { position: static; max-height: none; }
+  html { scroll-padding-top: calc(var(--top) + 4.25rem); }
+  .docs { display: block; }
+  aside { display: contents; }
   .pages-nav { display: flex !important; gap: .5rem; }
   .pages-nav a { margin: 0; }
-  .toc { display: none !important; }
+  .here { position: sticky; top: calc(var(--top) + .5rem); z-index: 1; display: flex; gap: .6rem; align-items: center; width: 100%; margin: 1rem 0 1.5rem; padding: .6rem .9rem; border: 1px solid var(--border-accent); border-radius: 7px; background: var(--raised); box-shadow: 0 -.6rem 0 var(--bg); color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+  .here::after { content: ""; flex: none; width: .5rem; height: .5rem; margin: -.25rem .2rem 0 auto; border: solid var(--title); border-width: 0 2px 2px 0; rotate: 45deg; }
+  .here b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  aside .toc { position: fixed; inset: calc(var(--top) + 3.75rem) 1.25rem auto; max-height: 60vh; margin: 0 !important; padding: .6rem; border: 1px solid var(--border-accent); border-radius: 7px; background: var(--side); box-shadow: 0 1rem 3rem #000c; overflow-y: auto; }
+  aside .toc:not(:popover-open) { display: none; }
+  .toc a { padding-block: .45rem; }
 }
 @media (max-width: 40rem) {
   .text thead { display: none; }

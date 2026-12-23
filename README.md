@@ -19,7 +19,8 @@ changed.
 
 ## Budget
 
-- No JavaScript.
+- No JavaScript, but for `static/docs.js`, which marks the section being read in
+  the docs. They read the same without it.
 - No request to another origin while a page loads.
 - CSS inlined in the pages (`templates/*.css`), pictures in AVIF or SVG.
 - For the home page, less than 50 kB transferred before scrolling on a desktop, 110 kB in all.

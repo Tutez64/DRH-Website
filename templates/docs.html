@@ -4,6 +4,8 @@
 {{ load_data(path="templates/docs.css", format="plain") | safe }}
 {% endblock style %}
 
+{% block script %}<script src="/docs.js" type="module"></script>{% endblock script %}
+
 {% block content %}
 {# The text stays in its own repository, read at build time: the build fails without it. #}
 {% set source = page.extra.repo ~ "/blob/master/" ~ page.extra.file %}
@@ -25,7 +27,8 @@
       <a href="{{ doc.path }}"{% if doc.path == page.path %} aria-current="page"{% endif %}>{{ doc.title }}</a>
       {% endfor %}
     </nav>
-    <nav class="toc" aria-label="On this page">
+    <button class="here" popovertarget="toc">On this page<b></b></button>
+    <nav class="toc" id="toc" popover aria-label="On this page">
       {% for part in parts %}{% if not loop.first %}
       {% set title = part | split(pat="\n") | first | replace(from="`", to="") %}
       {# GitHub's anchors drop the dots, Zola's turn them into dashes: the links of the text are GitHub's. #}
