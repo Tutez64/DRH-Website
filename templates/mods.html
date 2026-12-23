@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block style %}
+{{ load_data(path="templates/mods.css", format="plain") | safe }}
+{% endblock style %}
+
+{% block content %}
+{# Read at build time. The index has one entry per version, in order: a mod shows as its last one not withdrawn. #}
+{% set index = load_data(url=config.extra.mods_index_data, format="json") %}
+{% set drh = load_data(url=config.extra.drh_repo ~ "/releases/latest/download/manifest.json", format="json") %}
+{% set latest = drh.version | replace(from="V", to="") | int %}
+{% set icon = load_data(path="templates/icons/download.svg", format="plain") %}
+{% set mods = [] %}
+{% for id, versions in index.entries | group_by(attribute="id") %}
+{% set_global downloads = 0 %}
+{% set_global last = false %}
+{% for entry in versions %}
+{% set_global downloads = downloads + entry.downloads | default(value=0) %}
+{% if not entry.yanked | default(value=false) %}{% set_global last = entry %}{% endif %}
+{% endfor %}
+{% if last %}{% set_global mods = [...mods, {"downloads": downloads, "entry": last}] %}{% endif %}
+{% endfor %}
+
+<div class="wrap">
+  <div class="intro">
+    <h1>{{ mods | length }} mods</h1>
+    <div>
+      <p>To add one, open DRH Launcher, then <b>Mods</b> and <b>Catalog</b>: it installs what the mod needs and keeps it updated.
+        No launcher yet? <a href="/#download">Get it here</a>.</p>
+      <p>A mod runs inside the game, with its access to your computer. Each one here is open source, and a person reviewed it before
+        it was listed, which is no guarantee.</p>
+    </div>
+  </div>
+  <p class="legend">Most downloaded first. <span class="tag">DRH 17-18</span> gives the versions a mod was tested on, when {{ drh.version }}, the latest, is not one of them.</p>
+  <div class="list">
+    {% for mod in mods | sort(attribute="downloads") | reverse %}
+    {% set entry = mod.entry %}
+    <article id="{{ entry.id }}">
+      <h2><a href="{{ entry.source }}">{{ entry.name }}</a></h2>
+      <p>{{ entry.description }}</p>
+      <footer>
+        <span class="author">{{ entry.author }}</span>
+        <span title="Downloads, all versions">{{ icon | safe }}{{ mod.downloads | num_format }}</span>
+        <span>{{ entry.version }}, <time datetime="{{ entry.published }}">{{ entry.published | date(format="%b %-d, %Y") }}</time></span>
+        {% if entry.drh is defined %}{% if entry.drh | split(pat="-") | last | int < latest %}<span class="tag">DRH {{ entry.drh }}</span>{% endif %}{% endif %}
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="more">Want yours here? <a href="/docs/making-a-mod/">Making a mod</a> goes from an empty folder to the
+    <a href="{{ config.extra.mods_index }}">DRH Mods Index</a>.</p>
+</div>
+{% endblock content %}

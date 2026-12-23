@@ -12,9 +12,9 @@ zola build   # output in public/
 ```
 
 The build reads the launcher's `latest.json`, DRH's `manifest.json` and the
-mods index, for the download links, the versions and the number of mods, and
+mods index, for the download links, the versions and the catalog of mods, and
 the docs from the repositories they are written in (`content/docs/`): it fails
-if it cannot read one of those. The site has to be rebuilt after any of them
+if it cannot read what the catalog or the docs need. The site has to be rebuilt after any of them
 changed.
 
 ## Budget

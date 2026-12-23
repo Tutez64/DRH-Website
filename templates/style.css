@@ -44,6 +44,7 @@ code { font: .88em ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; co
 .brand img { border-radius: 6px; }
 nav { display: flex; flex-wrap: wrap; margin-inline: -.75rem; }
 nav a { padding: .4rem .75rem; border-radius: 7px; color: var(--muted); font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .12s; }
+.top [aria-current] { background: var(--pressed); color: var(--on-accent); }
 nav a:hover { background: var(--pressed); color: var(--on-accent); }
 
 .hero { display: grid; align-items: center; min-height: min(46rem, 82vh); padding: clamp(1.25rem, 6vw, 5rem) 1.25rem; background: linear-gradient(#0f101429, #0f101433 45%, #0f101466 88%, var(--bg)), #3a100d url(/img/scene.svg) center bottom / cover; }
@@ -79,6 +80,8 @@ main > .wrap + .wrap { padding-top: 0; }
 .band { border-block: 1px solid var(--divider); background: radial-gradient(38rem 30rem at 100% 0, #f07a3733, transparent), radial-gradient(38rem 30rem at 0 100%, #b8322359, transparent), var(--side); }
 .mods { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .mods h2 { margin-bottom: 1rem; }
+.button { display: inline-block; margin-top: .5rem; padding: .6rem 1.4rem; border: 1px solid var(--border-accent); border-radius: 6px; background: var(--raised); color: var(--title); font-weight: 600; text-decoration: none; transition: background .12s; }
+.button:hover { background: var(--pressed); color: var(--on-accent); }
 .mods img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 1rem 3rem #00000080; }
 
 .pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
