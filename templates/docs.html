@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block style %}
+{{ load_data(path="templates/text.css", format="plain") | safe }}
 {{ load_data(path="templates/docs.css", format="plain") | safe }}
 {% endblock style %}
 

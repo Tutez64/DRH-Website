@@ -44,7 +44,7 @@ jobs:
       # A second try, for when GitHub did not answer one of the build's reads.
       - name: Build and check
         run: |
-          build() { zola build && python3 tools/check.py; }
+          build() { python3 tools/mods.py && zola build && python3 tools/check.py; }
           build || { sleep 30; build; }
 
       - name: Deploy

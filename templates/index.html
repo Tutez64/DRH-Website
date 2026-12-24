@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-{# Read at build time; without them the page only loses the versions and the count, and its buttons open the releases page. #}
+{# Read at build time; without them the page only loses the versions and the count, and its buttons open the releases page. The mods are tools/mods.py's. #}
 {% set repo = config.extra.launcher_repo %}
 {% set launcher = load_data(url=repo ~ "/releases/latest/download/latest.json", format="json", required=false) %}
 {% set drh = load_data(url=config.extra.drh_repo ~ "/releases/latest/download/manifest.json", format="json", required=false) %}
-{% set index = load_data(url=config.extra.mods_index_data, format="json", required=false) %}
+{% set mods = load_data(path="mods.json", format="json") %}
 {% if launcher %}{% set files = repo ~ "/releases/download/v" ~ launcher.version %}{% endif %}
 
 <section class="hero" id="download">
@@ -50,7 +50,7 @@
 <section class="band" id="mods">
   <div class="wrap mods">
     <div>
-      <h2>{% if index %}{{ index.entries | group_by(attribute="id") | length }} mods{% else %}Mods{% endif %} to choose from</h2>
+      <h2>{{ mods.mods | length }} mods to choose from</h2>
       <p>The launcher's Mods page lists the <a href="{{ config.extra.mods_index }}">DRH Mods Index</a>.
         Each mod is reviewed before it is listed. The launcher installs what it needs and keeps it updated.</p>
       <p>You can also install one from a zip or a GitHub repository.</p>

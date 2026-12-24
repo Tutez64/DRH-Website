@@ -1,5 +1,5 @@
 <!doctype html>
-{% if page is defined %}{% set title = page.title ~ " - DRH" %}{% set about = page.description %}{% set path = page.path %}
+{% if page is defined %}{% set title = page.title ~ " - DRH" %}{% if page.extra.id is defined %}{% set title = page.title ~ " - DRH mod" %}{% endif %}{% set about = page.description %}{% set path = page.path %}
 {% else %}{% set title = "Dungeon Rampage Haxe and DRH Launcher" %}{% set about = config.description %}{% set path = "/" %}{% endif %}
 <html lang="en">
 <head>
@@ -32,7 +32,7 @@
     <a class="brand" href="/" aria-label="DRH Launcher"><img src="/img/launcher.avif" width="32" height="32" alt=""><span>DRH Launcher</span></a>
     <nav>
       <a href="/#download">Download</a>
-      <a href="/mods/"{% if path == "/mods/" %} aria-current="page"{% endif %}>Mods</a>
+      <a href="/mods/"{% if path is starting_with(pat="/mods/") %} aria-current="page"{% endif %}>Mods</a>
       <a href="/docs/making-a-mod/"{% if path is starting_with(pat="/docs/") %} aria-current="page"{% endif %}>Docs</a>
       <a class="wide" href="{{ config.extra.launcher_repo }}">GitHub</a>
       <a href="{{ config.extra.discord }}">Discord</a>

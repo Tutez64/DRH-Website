@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block style %}
+{{ load_data(path="templates/text.css", format="plain") | safe }}
+{{ load_data(path="templates/kinds.css", format="plain") | safe }}
+{{ load_data(path="templates/mod.css", format="plain") | safe }}
+{% endblock style %}
+
+{% block content %}
+{% set data = load_data(path="mods.json", format="json") %}
+{% set drh = load_data(url=config.extra.drh_repo ~ "/releases/latest/download/manifest.json", format="json") %}
+{% set latest = drh.version | replace(from="V", to="") | int %}
+{% for mod in data.mods %}{% if mod.id == page.extra.id %}
+
+{% include "kinds.html" %}
+<div class="band-top is-{{ mod.kind }}">
+  <div class="wrap">
+    <a class="back" href="/mods/">All mods</a>
+    <div class="name">
+      <svg class="kind"><use href="#i-{{ mod.kind }}"/></svg>
+      <div>
+        <h1>{{ mod.name }}</h1>
+        <p>by {{ mod.author }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wrap mod">
+  <article class="text">
+    <p class="summary">{{ mod.description }}</p>
+    {# The author's own text, its HTML already disarmed by tools/mods.py. #}
+    {{ mod.text | markdown | safe }}
+  </article>
+  <aside>
+    <h2>Add it to your game</h2>
+    <p>In DRH Launcher, open <b>Mods</b>, then <b>Catalog</b>, and look for <b>{{ mod.name }}</b>.</p>
+    <a class="play" href="/#download">Get the launcher</a>
+    <dl>
+      <dt>Version</dt><dd>{{ mod.version }}</dd>
+      <dt>Updated</dt><dd><time datetime="{{ mod.published }}">{{ mod.published | date(format="%b %-d, %Y") }}</time></dd>
+      <dt>Downloads</dt><dd>{{ mod.downloads | num_format }}</dd>
+      {% if mod.drh %}<dt>Tested on</dt><dd>{% if mod.drh | split(pat="-") | last | int < latest %}<span class="tag">DRH {{ mod.drh }}</span>{% else %}DRH {{ mod.drh }}{% endif %}</dd>{% endif %}
+      {% if mod.needs %}<dt>Needs</dt><dd>{% for id in mod.needs %}<a href="/mods/{{ id }}/">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+    </dl>
+    {% if mod.drh %}{% if mod.drh | split(pat="-") | last | int < latest %}<p class="note">Not tested on {{ drh.version }}, the latest: it may still work.</p>{% endif %}{% endif %}
+    <a class="button" href="{{ mod.source }}">Source on GitHub</a>
+  </aside>
+</div>
+{% endif %}{% endfor %}
+{% endblock content %}

@@ -1,0 +1,16 @@
+/* What the catalog and a mod's page share. */
+/* The launcher shows its scene behind its other pages too, under a veil. */
+.band-top { border-bottom: 1px solid var(--divider); background: linear-gradient(90deg, #0f1014e0, #0f1014a8 45%, #0f101466), #3a100d url(/img/scene.svg) center 78% / cover; }
+.symbols { position: absolute; width: 0; height: 0; }
+.is-speed { --kind: #f07a37; }
+.is-map { --kind: #74c69d; }
+.is-party { --kind: #a99df5; }
+.is-hero { --kind: #ff8672; }
+.is-loot { --kind: #f2b64a; }
+.is-time { --kind: #6cc5e6; }
+.is-fix { --kind: #9db4cc; }
+.is-screen { --kind: #e39ac4; }
+.is-other { --kind: #cbb8ab; }
+.tag { display: inline-block; padding: 0 .45rem; border: 1px solid; border-radius: 4px; color: #d9c27e; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kind { flex: none; border: 1px solid color-mix(in srgb, var(--kind) 45%, transparent); border-radius: 9px; background: #0f1014; color: var(--kind); }

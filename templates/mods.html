@@ -1,59 +1,22 @@
 {% extends "base.html" %}
 
 {% block style %}
+{{ load_data(path="templates/kinds.css", format="plain") | safe }}
 {{ load_data(path="templates/mods.css", format="plain") | safe }}
 {% endblock style %}
 
 {% block content %}
-{# Read at build time. The index has one entry per version, in order: a mod shows as its last one not withdrawn. #}
-{% set index = load_data(url=config.extra.mods_index_data, format="json") %}
+{# tools/mods.py writes mods.json from the index. #}
+{% set data = load_data(path="mods.json", format="json") %}
 {% set drh = load_data(url=config.extra.drh_repo ~ "/releases/latest/download/manifest.json", format="json") %}
 {% set latest = drh.version | replace(from="V", to="") | int %}
 {% set icon = load_data(path="templates/icons/download.svg", format="plain") %}
-{# The index says nothing of what a mod is about: the first kind with a word of the mod's id is its own. #}
-{% set kinds = [
-  {"id": "fix", "name": "Fixes", "words": ["fix"]},
-  {"id": "speed", "name": "Performance", "words": ["boost", "bench", "sweep", "fps"]},
-  {"id": "map", "name": "Maps", "words": ["map", "compass", "floor"]},
-  {"id": "party", "name": "Party and friends", "words": ["party", "friend", "online", "social", "chat", "ping"]},
-  {"id": "hero", "name": "Heroes and gear", "words": ["hero", "weapon", "ascension", "loadout", "pet", "record"]},
-  {"id": "loot", "name": "Loot", "words": ["loot", "chest", "gift", "inventory"]},
-  {"id": "time", "name": "Time savers", "words": ["quick", "instant", "restart", "afk"]},
-  {"id": "screen", "name": "Interface", "words": ["screen", "display", "hud", "popup", "menu", "settings", "health", "timer", "cooldown"]},
-  {"id": "other", "name": "Other", "words": []},
-] %}
-{% set mods = [] %}
-{% for id, versions in index.entries | group_by(attribute="id") %}
-{% set_global downloads = 0 %}
-{% set_global last = false %}
-{% for entry in versions %}
-{% set_global downloads = downloads + entry.downloads | default(value=0) %}
-{% if not entry.yanked | default(value=false) %}{% set_global last = entry %}{% endif %}
-{% endfor %}
-{% if last %}
-{% set_global kind = "" %}
-{% for k in kinds %}{% for word in k.words %}{% if kind == "" and id is containing(pat=word) %}{% set_global kind = k.id %}{% endif %}{% endfor %}{% endfor %}
-{% if kind == "" %}{% set_global kind = "other" %}{% endif %}
-{% set_global mods = [...mods, {"downloads": downloads, "entry": last, "kind": kind}] %}
-{% endif %}
-{% endfor %}
 
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-all" viewBox="0 0 24 24"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></symbol>
-  <symbol id="i-fix" viewBox="0 0 24 24"><path d="M20.5 8a5 5 0 0 1-6.8 4.6l-6.5 6.5a1.9 1.9 0 0 1-2.7-2.7l6.5-6.5A5 5 0 0 1 16.5 3.5L13.8 6.700l3.5 3.500L20.5 8Z"/></symbol>
-  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M5.5 18.500a8.8 8.8 0 1 1 13 0"/><path d="M12 13.5 16 8.5"/></symbol>
-  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.500v13L9 17l6 2.5 5.5-2.500v-13L15 6.5 9 4ZM9 4v13M15 6.500v13"/></symbol>
-  <symbol id="i-party" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.500c0-3.5 2.8-5.5 6.5-5.500s6.5 2 6.5 5.500M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.500c2.2.7 3.5 2.5 3.5 5"/></symbol>
-  <symbol id="i-hero" viewBox="0 0 24 24"><path d="M14.5 3.500h6v6L10 17l-3-3 7.5-10.500ZM4.5 12.500l7 7M7.5 16.500l-4 4"/></symbol>
-  <symbol id="i-loot" viewBox="0 0 24 24"><path d="M3.5 10.500a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v8.500h-17zM3.5 11.500h6.500M14 11.500h6.500M10 9.500h4v4.500h-4z"/></symbol>
-  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></symbol>
-  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3.5 5h17v11h-17zM8.5 20h7M12 16v4"/></symbol>
-  <symbol id="i-other" viewBox="0 0 24 24"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9L12 3ZM4 7.5 12 12l8-4.500M12 12v9"/></symbol>
-</svg>
+{% include "kinds.html" %}
 <div class="band-top">
 <div class="wrap">
   <div class="intro">
-    <h1>{{ mods | length }} mods</h1>
+    <h1>{{ data.mods | length }} mods</h1>
     <div>
       <p>To add one, open DRH Launcher, then <b>Mods</b> and <b>Catalog</b>: it installs what the mod needs and keeps it updated.
         No launcher yet? <a href="/#download">Get it here</a>.</p>
@@ -66,26 +29,24 @@
 <div class="wrap catalog">
   <fieldset>
     <legend>Kind of mod</legend>
-    <label><input type="radio" name="kind" checked><svg><use href="#i-all"/></svg>All <small>{{ mods | length }}</small></label>
-    {% set by_kind = mods | group_by(attribute="kind") %}
-    {% for k in kinds %}{% if by_kind[k.id] is defined %}
-    <label class="is-{{ k.id }}"><input type="radio" name="kind" id="k-{{ k.id }}"><svg><use href="#i-{{ k.id }}"/></svg>{{ k.name }} <small>{{ by_kind[k.id] | length }}</small></label>
-    {% endif %}{% endfor %}
+    <label><input type="radio" name="kind" checked><svg><use href="#i-all"/></svg>All <small>{{ data.mods | length }}</small></label>
+    {% for k in data.kinds %}
+    <label class="is-{{ k.id }}"><input type="radio" name="kind" id="k-{{ k.id }}"><svg><use href="#i-{{ k.id }}"/></svg>{{ k.name }} <small>{{ k.count }}</small></label>
+    {% endfor %}
   </fieldset>
-  <style>{% for k in kinds %}.catalog:has(#k-{{ k.id }}:checked) article:not(.is-{{ k.id }}){% if not loop.last %}, {% endif %}{% endfor %} { display: none; }</style>
+  <style>{% for k in data.kinds %}.catalog:has(#k-{{ k.id }}:checked) article:not(.is-{{ k.id }}){% if not loop.last %}, {% endif %}{% endfor %} { display: none; }</style>
   <p class="legend">Most downloaded first. <span class="tag">DRH 17-18</span> gives the versions a mod was tested on, when {{ drh.version }}, the latest, is not one of them.</p>
   <div class="list">
-    {% for mod in mods | sort(attribute="downloads") | reverse %}
-    {% set entry = mod.entry %}
-    <article id="{{ entry.id }}" class="is-{{ mod.kind }}">
+    {% for mod in data.mods %}
+    <article class="is-{{ mod.kind }}">
       <svg class="kind"><use href="#i-{{ mod.kind }}"/></svg>
-      <h2><a href="{{ entry.source }}">{{ entry.name }}</a></h2>
-      <p class="author">{{ entry.author }}</p>
-      <p>{{ entry.description }}</p>
+      <h2><a href="/mods/{{ mod.id }}/">{{ mod.name }}</a></h2>
+      <p class="author">{{ mod.author }}</p>
+      <p>{{ mod.description }}</p>
       <footer>
         <span title="Downloads, all versions">{{ icon | safe }}{{ mod.downloads | num_format }}</span>
-        <span>{{ entry.version }}, <time datetime="{{ entry.published }}">{{ entry.published | date(format="%b %-d, %Y") }}</time></span>
-        {% if entry.drh is defined %}{% if entry.drh | split(pat="-") | last | int < latest %}<span class="tag">DRH {{ entry.drh }}</span>{% endif %}{% endif %}
+        <span>{{ mod.version }}, <time datetime="{{ mod.published }}">{{ mod.published | date(format="%b %-d, %Y") }}</time></span>
+        {% if mod.drh %}{% if mod.drh | split(pat="-") | last | int < latest %}<span class="tag">DRH {{ mod.drh }}</span>{% endif %}{% endif %}
       </footer>
     </article>
     {% endfor %}

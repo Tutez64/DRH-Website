@@ -4,13 +4,15 @@ repositories, which change without a commit here.
 
     python3 tools/check.py
 
-- every link and anchor inside the site leads somewhere;
+- every link and anchor inside the site leads somewhere, and every mod has
+  its page;
 - the download buttons link to files, not to the releases page they fall back
   to when GitHub did not answer;
 - nothing is loaded from another origin, and no script but docs.js;
 - the home page keeps to the README's budget.
 """
 import gzip
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -73,6 +75,10 @@ for url, page in pages.items():
             problems.append(f"{url}: loads {loaded}, not a file of the site")
         elif loaded.endswith(".js") and not (loaded == "/docs.js" and url.startswith("/docs/")):
             problems.append(f"{url}: runs {loaded}")
+
+for mod in json.loads((ROOT / "mods.json").read_text())["mods"]:
+    if f"/mods/{mod['id']}/" not in pages:
+        problems.append(f"/mods/{mod['id']}/ was not built")
 
 home = pages["/"]
 downloads = [link for link in home.links if "/releases/download/" in link]

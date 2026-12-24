@@ -7,14 +7,18 @@ Source of [drhlauncher.com](https://drhlauncher.com), the site of
 Built with [Zola](https://www.getzola.org/) into static HTML:
 
 ```bash
-zola serve   # local preview
-zola build   # output in public/
+python3 tools/mods.py   # the mods, from the DRH Mods Index
+zola serve              # local preview
+zola build              # output in public/
 ```
 
-The build reads the launcher's `latest.json`, DRH's `manifest.json` and the
-mods index, for the download links, the versions and the catalog of mods, and
-the docs from the repositories they are written in (`content/docs/`): it fails
-if it cannot read what the catalog or the docs need.
+`tools/mods.py` writes `mods.json` and a page for each mod in `content/mods/`,
+which are not committed. It gives each mod its kind, from the words of its id.
+
+The build reads the launcher's `latest.json` and DRH's `manifest.json`, for the
+download links and the versions, and the docs from the repositories they are
+written in (`content/docs/`): it fails if it cannot read what the catalog or the
+docs need.
 
 ## Deployment
 
