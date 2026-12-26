@@ -8,10 +8,16 @@ on:
     branches: [master]
   # The versions, the mods and the docs come from other repositories. Until the
   # next run the download buttons keep the previous launcher, which updates itself.
-  # In a public repository, GitHub stops this after 60 days without a commit.
+  # GitHub stops this after 60 days without a commit; the mods index, which runs
+  # this each time it is published, once a day at least, then turns it on again.
   schedule:
     - cron: '43 */3 * * *'
   workflow_dispatch:
+    inputs:
+      index_since:
+        description: Wait for a mods index published since this time, in seconds
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -29,7 +35,7 @@ jobs:
   deploy:
     if: github.event_name != 'schedule' || vars.DEPLOY == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
 
@@ -43,6 +49,8 @@ jobs:
 
       # A second try, for when GitHub did not answer one of the build's reads.
       - name: Build and check
+        env:
+          INDEX_SINCE: ${{ inputs.index_since }}
         run: |
           build() { python3 tools/mods.py && zola build && python3 tools/check.py; }
           build || { sleep 30; build; }

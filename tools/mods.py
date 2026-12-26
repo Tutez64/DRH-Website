@@ -4,12 +4,17 @@ one record a mod, and a page for each in content/mods/. Zola makes no page out
 of data alone, so this runs before it.
 
     python3 tools/mods.py
+
+With INDEX_SINCE, a time in seconds, it waits for an index published since.
 """
 import json
+import os
 import re
 import shutil
+import time
 import tomllib
 import urllib.request
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,10 +46,24 @@ def markdown(text):
     return text.replace("<", "<\u2060")
 
 
+def read_index(url, since, tries=25, pause=30):
+    """GitHub Pages can serve the index before for ten minutes after a new one
+    is published. Past that, it is read as it is."""
+    for left in reversed(range(tries)):
+        with urllib.request.urlopen(url, timeout=30) as answer:
+            entries = json.load(answer)["entries"]
+            published = parsedate_to_datetime(answer.headers["Last-Modified"]).timestamp()
+        if published >= since:
+            return entries
+        if left:
+            time.sleep(pause)
+    print("::warning::The index is older than the one this build was asked for.")
+    return entries
+
+
 def main():
     config = tomllib.loads((ROOT / "config.toml").read_text())
-    with urllib.request.urlopen(config["extra"]["mods_index_data"], timeout=30) as answer:
-        entries = json.load(answer)["entries"]
+    entries = read_index(config["extra"]["mods_index_data"], int(os.environ.get("INDEX_SINCE") or 0))
 
     # The index has one entry per version, in order: a mod shows as its last
     # one not withdrawn, with the downloads of all.

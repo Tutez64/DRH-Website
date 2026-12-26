@@ -24,7 +24,8 @@ docs need.
 
 `.github/workflows/deploy.yml` builds the site at each push, and a few times
 a day for what changed in those repositories: it asks for a run every three
-hours, and GitHub skips some. It runs `tools/check.py` on the
+hours, and GitHub skips some. The mods index also runs it each time it is
+published, for a new mod to have its page within minutes. It runs `tools/check.py` on the
 result, then deploys it to Cloudflare Workers as static files
 (`wrangler.jsonc`), once the repository's `DEPLOY` variable is `true`.
 
