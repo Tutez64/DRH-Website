@@ -34,8 +34,8 @@
       <a href="/#download">Download</a>
       <a href="/mods/"{% if path is starting_with(pat="/mods/") %} aria-current="page"{% endif %}>Mods</a>
       <a href="/docs/making-a-mod/"{% if path is starting_with(pat="/docs/") %} aria-current="page"{% endif %}>Docs</a>
-      <a class="wide" href="{{ config.extra.launcher_repo }}">GitHub</a>
-      <a href="{{ config.extra.discord }}">Discord</a>
+      <a class="out" href="{{ config.extra.launcher_repo }}" aria-label="GitHub">{{ load_data(path="templates/icons/github.svg", format="plain") | safe }}<span>GitHub</span></a>
+      <a class="out" href="{{ config.extra.discord }}" aria-label="Discord">{{ load_data(path="templates/icons/discord.svg", format="plain") | safe }}<span>Discord</span></a>
     </nav>
   </div>
 </header>

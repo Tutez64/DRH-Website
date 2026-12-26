@@ -48,6 +48,12 @@ nav a { padding: .4rem .75rem; border-radius: 7px; color: var(--muted); font-wei
 .top [aria-current] { background: var(--pressed); color: var(--on-accent); }
 nav a:hover { background: var(--pressed); color: var(--on-accent); }
 
+/* What leaves the site: with its logo, apart from the site's own pages. */
+.out { display: flex; align-items: center; gap: .5rem; }
+.out svg { width: auto; height: 1.15rem; }
+.out:not(.out + .out) { position: relative; margin-left: 1.25rem; }
+.out:not(.out + .out)::before { content: ""; position: absolute; left: -.65rem; top: 15%; bottom: 15%; width: 1px; background: var(--border-accent); }
+
 .hero { display: grid; align-items: center; min-height: min(46rem, 82vh); padding: clamp(1.25rem, 6vw, 5rem) 1.25rem; background: linear-gradient(#0f101429, #0f101433 45%, #0f101466 88%, var(--bg)), #3a100d url(/img/scene.svg) center bottom / cover; }
 .panel { position: relative; overflow: hidden; width: 100%; max-width: 54rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2.25rem); border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(145deg, #24191df0, #171419f5 58%, #121217fa); box-shadow: 0 .75rem 2.5rem #00000080; }
 .panel::before, .panel::after { content: ""; position: absolute; z-index: -1; border: 1px solid #d15a333d; border-radius: 50%; }
@@ -127,7 +133,10 @@ footer p { margin-bottom: .5rem; max-width: 52rem; }
 }
 @media (max-width: 40rem) {
   :root { --top: 3.4rem; }
-  .brand span, .top .wide { display: none; }
+  .brand span, .out span { display: none; }
+  .out svg { height: 1.3rem; }
+  .out:not(.out + .out) { margin-left: .8rem; }
+  .out:not(.out + .out)::before { left: -.4rem; }
   nav { margin-inline: -.5rem; }
   nav a { padding-inline: .5rem; }
   /* Less around the card where the screen is short, for it to fit: 45.4rem is
@@ -145,4 +154,7 @@ footer p { margin-bottom: .5rem; max-width: 52rem; }
   .faq :is(th, td) { padding-inline: .4rem; }
   .faq td b { display: block; margin: 0; }
   .community { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 21rem) {
+  .out:not(.out + .out) { display: none; }
 }
