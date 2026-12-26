@@ -1,0 +1,26 @@
+{
+ "machine": "desktop",
+ "system": "Windows",
+ "game": "drh",
+ "version": "V22-preview.4",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 408.9,
+   "low": 231,
+   "seconds": 30
+  },
+  {
+   "scene": "still",
+   "fps": 939.2,
+   "low": 665.4,
+   "seconds": 30
+  },
+  {
+   "scene": "fight",
+   "fps": 471.4,
+   "low": 210.7,
+   "seconds": 30
+  }
+ ]
+}

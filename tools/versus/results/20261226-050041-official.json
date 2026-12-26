@@ -1,0 +1,26 @@
+{
+ "machine": "desktop",
+ "system": "Windows",
+ "game": "official",
+ "version": "",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 419.2,
+   "low": 54.2,
+   "seconds": 30
+  },
+  {
+   "scene": "still",
+   "fps": 299,
+   "low": 207.7,
+   "seconds": 30
+  },
+  {
+   "scene": "fight",
+   "fps": 152.3,
+   "low": 86.1,
+   "seconds": 30
+  }
+ ]
+}
