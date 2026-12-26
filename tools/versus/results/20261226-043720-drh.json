@@ -1,0 +1,35 @@
+{
+ "machine": "desktop",
+ "system": "Linux",
+ "game": "drh",
+ "version": "V22-preview.4",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 496.3,
+   "low": 255.8,
+   "seconds": 29.7,
+   "cpu": 13,
+   "gpu": 24,
+   "ram": 18.9
+  },
+  {
+   "scene": "still",
+   "fps": 898.4,
+   "low": 530.5,
+   "seconds": 29.6,
+   "cpu": 14,
+   "gpu": 60,
+   "ram": 18.9
+  },
+  {
+   "scene": "fight",
+   "fps": 517.0,
+   "low": 224.2,
+   "seconds": 29.6,
+   "cpu": 14,
+   "gpu": 38,
+   "ram": 18.9
+  }
+ ]
+}

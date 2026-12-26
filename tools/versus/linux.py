@@ -35,10 +35,23 @@ def capped(times):
     return rate if close > 0.8 and abs(rate - mean) < 0.015 * rate else None
 
 
-def frame_times(log):
+def frames(log):
     lines = log.read_text().splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith("fps,"))
-    return [float(row["frametime"]) for row in csv.DictReader(lines[start:]) if float(row["frametime"]) > 0]
+    return [row for row in csv.DictReader(lines[start:]) if float(row["frametime"]) > 0]
+
+
+def frame_times(log):
+    return [float(row["frametime"]) for row in frames(log)]
+
+
+def load(log):
+    """How busy the computer was, the game included: two passes only compare
+    with the same programs open."""
+    rows = frames(log)
+    total = sum(float(row["frametime"]) for row in rows)
+    mean = lambda column: sum(float(row[column]) * float(row["frametime"]) for row in rows) / total
+    return {"cpu": round(mean("cpu_load")), "gpu": round(mean("gpu_load")), "ram": round(mean("ram_used"), 1)}
 
 
 def setup():
@@ -75,8 +88,8 @@ def measure(game, version):
                 break
         log = done[0].with_name(done[0].name.replace("_summary.csv", ".csv"))
         times = frame_times(log)
-        found = stats(times)
-        print(f"  {found['fps']} FPS, 1% low {found['low']}")
+        found = {**stats(times), **load(log)}
+        print(f"  {found['fps']} FPS, 1% low {found['low']} (processor {found['cpu']}%, graphics card {found['gpu']}%, {found['ram']} GB of memory in use)")
         if found["seconds"] < SECONDS * 0.8:
             print(f"  Only {found['seconds']} seconds: it is left out, start this pass again.")
             continue
@@ -102,14 +115,14 @@ def table():
             place.setdefault("official" if run["game"] == "official" else run["version"], []).append(scene)
     mean = lambda passes, what: sum(one[what] for one in passes) / len(passes)
     order = [scene["id"] for scene in SCENES]
-    print(f"{'machine':12}{'system':9}{'scene':7}{'game':16}{'FPS':>6}{'':>7}{'1% low':>8}{'':>7}{'passes':>8}")
+    print(f"{'machine':15}{'system':9}{'scene':7}{'game':16}{'FPS':>6}{'':>7}{'1% low':>8}{'':>7}{'passes':>8}")
     for (machine, system, scene), games in sorted(runs.items(), key=lambda item: (item[0][:2], order.index(item[0][2]))):
         base = games.get("official")
         for game in sorted(games, key=lambda name: (name != "official", name)):
             passes = games[game]
             times = lambda what: f"{mean(passes, what) / mean(base, what):.1f}x" if base and game != "official" else ""
             held = "  held to a rate" if any("capped" in one for one in passes) else ""
-            print(f"{machine:12}{system:9}{scene:7}{game:16}{mean(passes, 'fps'):>6.0f}{times('fps'):>7}{mean(passes, 'low'):>8.0f}{times('low'):>7}{len(passes):>8}{held}")
+            print(f"{machine:15}{system:9}{scene:7}{game:16}{mean(passes, 'fps'):>6.0f}{times('fps'):>7}{mean(passes, 'low'):>8.0f}{times('low'):>7}{len(passes):>8}{held}")
 
 
 if __name__ == "__main__":

@@ -35,6 +35,10 @@ graphics card, PresentMon sees no frame.
 
 ## Results
 
+`desktop, busy` is a first pass with other programs open, which took 14 GB of
+memory more and about 10% of the processor. The official game hardly felt it,
+DRH lost up to a third of its frame rate: close everything first.
+
 The mean can hide an uneven game: in the town, the official one draws frames of
 2 ms with one of 16 to 25 ms 24 times a second, at the pace of its animations.
 The 1% low, the rate that 99% of the frames keep to, shows it.

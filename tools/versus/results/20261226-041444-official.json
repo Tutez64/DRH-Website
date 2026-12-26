@@ -1,5 +1,5 @@
 {
- "machine": "desktop",
+ "machine": "desktop, busy",
  "system": "Linux",
  "game": "official",
  "version": "",
@@ -8,19 +8,28 @@
    "scene": "town",
    "fps": 223.8,
    "low": 41.4,
-   "seconds": 29.6
+   "seconds": 29.6,
+   "cpu": 36,
+   "gpu": 38,
+   "ram": 33.7
   },
   {
    "scene": "still",
    "fps": 202.3,
    "low": 144.1,
-   "seconds": 29.8
+   "seconds": 29.8,
+   "cpu": 25,
+   "gpu": 54,
+   "ram": 34.1
   },
   {
    "scene": "fight",
    "fps": 126.5,
    "low": 72.4,
-   "seconds": 30.0
+   "seconds": 30.0,
+   "cpu": 24,
+   "gpu": 47,
+   "ram": 34.1
   }
  ]
 }
