@@ -1,0 +1,27 @@
+{
+ "machine": "desktop",
+ "system": "Linux",
+ "game": "official",
+ "version": "",
+ "note": "stopped at the fight, for a speed power-up picked up by mistake",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 223.2,
+   "low": 35.3,
+   "seconds": 29.6,
+   "cpu": 32,
+   "gpu": 25,
+   "ram": 19.8
+  },
+  {
+   "scene": "still",
+   "fps": 247.5,
+   "low": 160.0,
+   "seconds": 30.0,
+   "cpu": 17,
+   "gpu": 52,
+   "ram": 19.6
+  }
+ ]
+}
