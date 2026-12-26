@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{# The download page, /download/, and the one of each system, which starts the download as it opens. #}
+{% block head %}
+{% if page is defined %}
+{% set launcher = load_data(url=config.extra.launcher_repo ~ "/releases/latest/download/latest.json", format="json") %}
+{% set files = {"windows": "DRH-Launcher_" ~ launcher.version ~ "_x64-setup.exe", "linux": "DRH-Launcher_" ~ launcher.version ~ "_x86_64.AppImage", "macos": "DRH.Launcher_" ~ launcher.version ~ "_universal.dmg"} %}
+<meta http-equiv="refresh" content="1; url={{ config.extra.launcher_repo }}/releases/download/v{{ launcher.version }}/{{ files[page.extra.os] }}">
+<meta name="robots" content="noindex">
+{% endif %}
+{% endblock head %}
+
+{% block style %}
+{{ load_data(path="templates/download.css", format="plain") | safe }}
+{% endblock style %}
+
+{% block content %}
+{% set launcher = load_data(url=config.extra.launcher_repo ~ "/releases/latest/download/latest.json", format="json") %}
+{% set files = {"windows": "DRH-Launcher_" ~ launcher.version ~ "_x64-setup.exe", "linux": "DRH-Launcher_" ~ launcher.version ~ "_x86_64.AppImage", "macos": "DRH.Launcher_" ~ launcher.version ~ "_universal.dmg"} %}
+{% set names = {"windows": "Windows", "linux": "Linux", "macos": "macOS"} %}
+{% if page is defined %}
+{% set os = page.extra.os %}
+<section class="hero">
+  <div class="panel get">
+    <h1>Your download is starting</h1>
+    <p class="lead">DRH Launcher {{ launcher.version }} for {{ names[os] }}. Nothing happens?
+      <a href="{{ config.extra.launcher_repo }}/releases/download/v{{ launcher.version }}/{{ files[os] }}">Download it again</a>.</p>
+    {% include "steps.html" %}
+    <p class="status">You need to own <a href="{{ config.extra.steam }}">Dungeon Rampage on Steam</a>. A question?
+      <a href="{{ config.extra.discord }}">Ask on Discord</a>. Not on {{ names[os] }}? <a href="/download/">Other systems</a></p>
+  </div>
+</section>
+{% else %}
+<div class="wrap">
+  <h1>Download DRH Launcher</h1>
+  <p class="about">It installs the game, keeps it up to date, and adds the mods you pick. You need to own
+    <a href="{{ config.extra.steam }}">Dungeon Rampage on Steam</a>.</p>
+  <p class="phone">DRH runs on a computer: open <b>drhlauncher.com</b> there.</p>
+  <div class="three">
+    {% for os in ["windows", "linux", "macos"] %}
+    <article>
+      <a class="play" href="/download/{{ os }}/">{{ names[os] }}<small>{% if os == "windows" %}Installer, .exe{% elif os == "linux" %}x86-64, .AppImage{% else %}Universal, .dmg{% endif %}</small></a>
+      {% include "steps.html" %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="about">Version {{ launcher.version }}. <a href="{{ config.extra.launcher_repo }}/releases">All versions, and the checksums of their files</a></p>
+</div>
+{% endif %}
+{% endblock content %}

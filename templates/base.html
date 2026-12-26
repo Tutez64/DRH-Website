@@ -1,5 +1,6 @@
 <!doctype html>
 {% if page is defined %}{% set title = page.title ~ " - DRH" %}{% if page.extra.id is defined %}{% set title = page.title ~ " - DRH mod" %}{% endif %}{% set about = page.description %}{% set path = page.path %}
+{% elif section is defined and section.path != "/" %}{% set title = section.title ~ " - DRH" %}{% set about = section.description %}{% set path = section.path %}
 {% else %}{% set title = "Dungeon Rampage Haxe and DRH Launcher" %}{% set about = config.description %}{% set path = "/" %}{% endif %}
 <html lang="en">
 <head>
@@ -25,13 +26,14 @@
 {{ load_data(path="templates/style.css", format="plain") | safe }}{% block style %}{% endblock style %}
 </style>
 {% block script %}{% endblock script %}
+{% block head %}{% endblock head %}
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="DRH Launcher"><img src="/img/launcher.avif" width="32" height="32" alt=""><span>DRH Launcher</span></a>
     <nav>
-      <a href="/#download">Download</a>
+      <a href="/download/"{% if path is starting_with(pat="/download/") %} aria-current="page"{% endif %}>Download</a>
       <a href="/mods/"{% if path is starting_with(pat="/mods/") %} aria-current="page"{% endif %}>Mods</a>
       <a href="/docs/making-a-mod/"{% if path is starting_with(pat="/docs/") %} aria-current="page"{% endif %}>Docs</a>
       <a class="out" href="{{ config.extra.launcher_repo }}" aria-label="GitHub">{{ load_data(path="templates/icons/github.svg", format="plain") | safe }}<span>GitHub</span></a>

@@ -6,10 +6,10 @@ repositories, which change without a commit here.
 
 - every link and anchor inside the site leads somewhere, and every mod has
   its page;
-- the download buttons link to files, not to the releases page they fall back
-  to when GitHub did not answer;
+- the download pages start the download of a file of the launcher's release;
 - nothing is loaded from another origin, but for the home page's video once
-  asked for, and no script but docs.js;
+  asked for, and no script but
+  docs.js and the home page's download.js;
 - the home page keeps to the README's budget.
 """
 import gzip
@@ -80,7 +80,7 @@ for url, page in pages.items():
     for loaded in page.loaded + page.lazy + re.findall(r"url\(([^)#]+)\)", texts[url]):
         if not loaded.startswith("/") or not (PUBLIC / loaded.lstrip("/")).is_file():
             problems.append(f"{url}: loads {loaded}, not a file of the site")
-        elif loaded.endswith(".js") and not (loaded == "/docs.js" and url.startswith("/docs/")):
+        elif loaded.endswith(".js") and (loaded, url) != ("/download.js", "/") and not (loaded == "/docs.js" and url.startswith("/docs/")):
             problems.append(f"{url}: runs {loaded}")
 
 for mod in json.loads((ROOT / "mods.json").read_text())["mods"]:
@@ -88,9 +88,11 @@ for mod in json.loads((ROOT / "mods.json").read_text())["mods"]:
         problems.append(f"/mods/{mod['id']}/ was not built")
 
 home = pages["/"]
-downloads = [link for link in home.links if "/releases/download/" in link]
-if len(downloads) != 3:
-    problems.append(f"/: {len(downloads)} download buttons out of 3 link to a file")
+for system, end in (("windows", ".exe"), ("linux", ".AppImage"), ("macos", ".dmg")):
+    text = texts[f"/download/{system}/"]
+    start = re.search(r'http-equiv="?refresh', text) and re.search(r"url=(https://github\.com/Tutez64/DRH-Launcher/releases/download/[^\"' >]+)", text)
+    if not start or not start.group(1).endswith(end) or start.group(1) not in pages[f"/download/{system}/"].links:
+        problems.append(f"/download/{system}/ does not start its download")
 
 if problems:
     sys.exit("\n".join(problems))

@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 
+{% block script %}<script src="/download.js" type="module"></script>{% endblock script %}
+
 {% block content %}
-{# Read at build time; without them the page only loses the versions and the count, and its buttons open the releases page. The mods are tools/mods.py's. #}
+{# Read at build time; without them the page only loses the versions. The mods are tools/mods.py's. #}
 {% set repo = config.extra.launcher_repo %}
 {% set launcher = load_data(url=repo ~ "/releases/latest/download/latest.json", format="json", required=false) %}
 {% set drh = load_data(url=config.extra.drh_repo ~ "/releases/latest/download/manifest.json", format="json", required=false) %}
 {% set mods = load_data(path="mods.json", format="json") %}
-{% if launcher %}{% set files = repo ~ "/releases/download/v" ~ launcher.version %}{% endif %}
 
 <section class="hero" id="download">
   <div class="panel">
@@ -19,13 +20,9 @@
       <a class="discord" href="{{ config.extra.discord }}">{{ load_data(path="templates/icons/discord.svg", format="plain") | safe }}Discord</a>
     </div>
     <p class="lead">Get DRH Launcher: it installs the game, keeps it up to date, and adds the mods you pick.</p>
-    <div class="dl">
-      <a class="play" href="{% if launcher %}{{ files }}/DRH-Launcher_{{ launcher.version }}_x64-setup.exe{% else %}{{ repo }}/releases/latest{% endif %}">Windows<small>Installer, .exe</small></a>
-      <a class="play" href="{% if launcher %}{{ files }}/DRH-Launcher_{{ launcher.version }}_x86_64.AppImage{% else %}{{ repo }}/releases/latest{% endif %}">Linux<small>x86-64, .AppImage</small></a>
-      <a class="play" href="{% if launcher %}{{ files }}/DRH.Launcher_{{ launcher.version }}_universal.dmg{% else %}{{ repo }}/releases/latest{% endif %}">macOS<small>Universal, .dmg</small></a>
-    </div>
-    <p class="status">{% if launcher and drh %}Launcher {{ launcher.version }}, game {{ drh.version }}. {% endif %}You need to own
-      <a href="{{ config.extra.steam }}">Dungeon Rampage on Steam</a> and keep Steam open while playing.</p>
+    <div class="dl"><a class="play get-it" href="/download/">Download<small>for Windows, Linux and macOS</small></a></div>
+    <p class="others" hidden><a href="/download/">Other systems</a></p>
+    <p class="status">{% if launcher and drh %}Launcher {{ launcher.version }}, game {{ drh.version }}. {% endif %}You need to own <a href="{{ config.extra.steam }}">Dungeon Rampage on Steam</a>.</p>
   </div>
 </section>
 
@@ -48,7 +45,7 @@
   {# Where there is room, the player opens in the page, and loads on the click alone. On a phone, the link opens YouTube's own. #}
   <details class="watch large">
     <summary><span class="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12Z"/></svg>Watch gameplay</span></summary>
-    <iframe src="https://www.youtube-nocookie.com/embed/mdzr1VVwid0?autoplay=1" title="Dungeon Rampage Haxe gameplay, on YouTube" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/mdzr1VVwid0?autoplay=1" title="Dungeon Rampage Haxe gameplay, on YouTube" loading="lazy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
   </details>
   <p class="watch small"><a class="button" href="{{ config.extra.video }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12Z"/></svg>Watch gameplay</a></p>
   <p class="about">Half an hour in Battleheim with a few mods, on <a href="{{ config.extra.video }}" target="_blank" rel="noopener">YouTube</a>.</p>
@@ -93,29 +90,6 @@
       <p>The logs of the launcher and of your game sessions, to find out what went wrong.</p>
     </article>
   </div>
-</section>
-
-<section class="wrap" id="install">
-  <h2>Install</h2>
-  <div class="three os">
-    <article>
-      <h3>Windows</h3>
-      <p>Run the <code>.exe</code> installer.</p>
-      <p>If a SmartScreen window appears, choose <b>More info</b>, then <b>Run anyway</b>.</p>
-    </article>
-    <article>
-      <h3>Linux</h3>
-      <p>Open the <code>.AppImage</code>, and choose <b>Install</b> when prompted.</p>
-      <p>If it does not open, make it executable first: <code>chmod +x DRH-Launcher_*.AppImage</code></p>
-    </article>
-    <article>
-      <h3>macOS</h3>
-      <p>Open the <code>.dmg</code> and drag <b>DRH Launcher.app</b> to <b>Applications</b>.</p>
-      <p>If Gatekeeper blocks it, right-click it and choose <b>Open</b>, or allow it in
-        <b>System Settings &gt; Privacy &amp; Security</b>.</p>
-    </article>
-  </div>
-  <p class="then">Then open DRH Launcher, click <b>Install DRH</b>, and click <b>Play</b>.</p>
 </section>
 
 <section class="wrap" id="questions">

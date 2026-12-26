@@ -1,0 +1,14 @@
+{# How to install, for the system named by `os`. #}
+<ol class="steps">
+  {% if os == "windows" %}
+  <li>Open the <code>.exe</code> you downloaded, and follow the installer.</li>
+  <li>If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. <a href="/#questions">Why?</a></li>
+  {% elif os == "linux" %}
+  <li>Open the <code>.AppImage</code> you downloaded. If it does not open, make it executable first: <code>chmod +x DRH-Launcher_*.AppImage</code></li>
+  <li>Choose <b>Install</b> when it asks.</li>
+  {% else %}
+  <li>Open the <code>.dmg</code> you downloaded, and drag <b>DRH Launcher.app</b> to <b>Applications</b>.</li>
+  <li>If macOS blocks it, right-click it and choose <b>Open</b>, or allow it in <b>System Settings &gt; Privacy &amp; Security</b>. <a href="/#questions">Why?</a></li>
+  {% endif %}
+  <li>In DRH Launcher, click <b>Install DRH</b>, then <b>Play</b>.</li>
+</ol>

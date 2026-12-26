@@ -31,7 +31,9 @@ result, then deploys it to Cloudflare Workers as static files
 ## Budget
 
 - No JavaScript, but for `static/docs.js`, which marks the section being read in
-  the docs. They read the same without it.
+  the docs, and `static/download.js`, which names the visitor's system on the
+  home page's button. The pages do the same without them, in one more click for
+  the download.
 - No request to another origin while a page loads. The home page's video is
   YouTube's player, which loads on the click.
 - CSS inlined in the pages (`templates/*.css`), pictures in AVIF or SVG.

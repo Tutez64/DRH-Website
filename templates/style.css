@@ -69,6 +69,10 @@ h1 { font-size: clamp(1.55rem, 5.2vw, 2.3rem); text-transform: uppercase; }
 .dl { position: relative; display: flex; justify-content: center; gap: 1rem; }
 .dl::before { content: ""; position: absolute; z-index: -1; inset: 50% 0 auto; height: 2px; background: linear-gradient(90deg, transparent, #f07a3780 30%, #f07a3780 70%, transparent); }
 .play { flex: 0 1 13.5rem; padding: .8rem 1rem .75rem; border-radius: 8px; background: var(--play); box-shadow: 0 4px 22px #e1502f5c; color: var(--on-accent); font: 1.25rem/1.2 "DRH Title", "Arial Black", sans-serif; text-align: center; text-decoration: none; text-transform: uppercase; transition: box-shadow .12s; }
+.get-it { flex-basis: 20rem; padding-block: 1.05rem 1rem; font-size: 1.6rem; }
+.get-it small { font-size: 1rem; }
+.others { margin: .9rem 0 0; text-align: center; font-size: .95rem; }
+.others + .status { margin-top: 1.3rem; }
 .play:hover { background: var(--play-hover); box-shadow: 0 4px 26px #f07a3794; color: var(--on-accent); }
 .play:active { background: var(--play-pressed); box-shadow: none; }
 .play small { display: block; margin-top: .2rem; font: 600 .875rem/1.3 "DRH Text", system-ui, sans-serif; text-transform: none; }
@@ -106,8 +110,6 @@ main > .wrap + .wrap { padding-top: 0; }
 article { padding: 1.2rem 1.3rem; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
 article h3 { display: flex; align-items: center; gap: .6rem; }
 article svg { width: 1.4rem; height: 1.4rem; color: var(--warm); flex: none; }
-.os { gap: 1rem; }
-.then { margin-top: 1.5rem; font-size: 1.2rem; }
 .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 5vw, 4rem); }
 .faq p { color: var(--muted); }
 .faq .wide { grid-column: 1 / -1; }
@@ -139,9 +141,9 @@ footer p { margin-bottom: .5rem; max-width: 52rem; }
   .out:not(.out + .out)::before { left: -.4rem; }
   nav { margin-inline: -.5rem; }
   nav a { padding-inline: .5rem; }
-  /* Less around the card where the screen is short, for it to fit: 45.4rem is
+  /* Less around the card where the screen is short, for it to fit: 34rem is
      about the menu and the card. */
-  .hero { --gap: calc((100svh - 45.4rem) / 2); min-height: 0; padding-block: clamp(1.25rem, var(--gap), 5.5rem) clamp(1.25rem, var(--gap), 4rem); }
+  .hero { --gap: calc((100svh - 34rem) / 2); min-height: 0; padding-block: clamp(1.25rem, var(--gap), 5.5rem) clamp(1.25rem, var(--gap), 4rem); }
   .panel::before { width: 13rem; height: 13rem; top: -8rem; }
   h1 { font-size: clamp(1.35rem, 6.2vw, 2rem); }
   .head { flex-wrap: wrap; }
