@@ -34,7 +34,7 @@
   <div class="three">
     <div>
       <h3>Better performance</h3>
-      <p>The official game can run poorly. DRH is a native build, and usually runs much better.</p>
+      <p>2 to 4 times the FPS of the official game in dungeons: on a laptop, a fight goes from 44 to 105 FPS. <a href="#fps">See the numbers.</a></p>
     </div>
     <div>
       <h3>No input delay</h3>
@@ -135,6 +135,21 @@
       <p>The launcher is not signed yet. Certificates cost money, and the free ones for open-source projects go to those that are already well known.
         Meanwhile, its code is public, and each <a href="{{ repo }}/releases">release</a> comes with the checksums of its files.</p>
       <p>A star on GitHub, for <a href="{{ config.extra.drh_repo }}">DRH</a> and for the <a href="{{ repo }}">launcher</a>, helps them get one.</p>
+    </div>
+    {# From `python3 tools/versus/linux.py table`, the fight. #}
+    <div class="wide" id="fps">
+      <h3>How was the FPS measured?</h3>
+      <p>We played the same scenes in both games, with the same settings, no mods, no FPS limit and nothing else open. Here is the average FPS in a fight:</p>
+      <table>
+        <thead><tr><th>Computer</th><th>Official</th><th>DRH V21</th><th>V22 preview</th></tr></thead>
+        <tbody>
+          <tr><th>Laptop, Linux<small>Ryzen 7 5700U, integrated graphics</small></th><td>44</td><td>105 <b>2.4x</b></td><td>118 <b>2.7x</b></td></tr>
+          <tr><th>Desktop, Windows<small>Ryzen 7 3700X, Radeon RX 6600 XT</small></th><td>154</td><td>392 <b>2.6x</b></td><td>499 <b>3.3x</b></td></tr>
+          <tr><th>Desktop, Linux<small>The same one</small></th><td>130</td><td>445 <b>3.4x</b></td><td>517 <b>4.0x</b></td></tr>
+        </tbody>
+      </table>
+      <p>In town it varies more: 4 times the FPS on the laptop, and about the same average on the Windows desktop, where DRH is much steadier.
+        On Linux, the official game runs through Proton.</p>
     </div>
   </div>
 </section>

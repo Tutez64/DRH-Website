@@ -35,7 +35,8 @@ graphics card, PresentMon sees no frame.
 
 ## Results
 
-`desktop, busy` is a first pass with other programs open, which took 14 GB of
+`desktop` is a Ryzen 7 3700X with a Radeon RX 6600 XT, `laptop` a Ryzen 7 5700U
+with its integrated graphics, at 1920x1080. `desktop, busy` is a first pass with other programs open, which took 14 GB of
 memory more and about 10% of the processor. The official game hardly felt it,
 DRH lost up to a third of its frame rate: close everything first.
 
