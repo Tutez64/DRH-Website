@@ -3,3 +3,5 @@ public/
 .wrangler/
 mods.json
 content/mods/
+__pycache__/
+tools/versus/PresentMon*.exe

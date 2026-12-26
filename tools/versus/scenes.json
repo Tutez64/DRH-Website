@@ -1,0 +1,5 @@
+[
+  {"id": "town", "name": "Town", "do": "stand in town with every window closed, hands off the mouse and the keyboard."},
+  {"id": "still", "name": "Dungeon, standing still", "do": "enter the Proving Grounds alone, and stay where you arrive."},
+  {"id": "fight", "name": "Dungeon, fighting", "do": "in the Proving Grounds, with the same hero and weapon in both games, fight a group of enemies."}
+]
