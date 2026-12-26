@@ -1,0 +1,35 @@
+{
+ "machine": "laptop",
+ "system": "Linux",
+ "game": "official",
+ "version": "",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 38.4,
+   "low": 19.3,
+   "seconds": 29.7,
+   "cpu": 31,
+   "gpu": 67,
+   "ram": 6.5
+  },
+  {
+   "scene": "still",
+   "fps": 62.6,
+   "low": 43.6,
+   "seconds": 30.0,
+   "cpu": 20,
+   "gpu": 94,
+   "ram": 7.0
+  },
+  {
+   "scene": "fight",
+   "fps": 43.0,
+   "low": 20.1,
+   "seconds": 29.7,
+   "cpu": 21,
+   "gpu": 81,
+   "ram": 6.9
+  }
+ ]
+}

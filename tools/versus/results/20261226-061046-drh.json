@@ -1,0 +1,35 @@
+{
+ "machine": "laptop",
+ "system": "Linux",
+ "game": "drh",
+ "version": "V21",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 128.9,
+   "low": 69.1,
+   "seconds": 29.6,
+   "cpu": 17,
+   "gpu": 78,
+   "ram": 6.3
+  },
+  {
+   "scene": "still",
+   "fps": 146.1,
+   "low": 87.5,
+   "seconds": 29.7,
+   "cpu": 16,
+   "gpu": 95,
+   "ram": 6.3
+  },
+  {
+   "scene": "fight",
+   "fps": 111.9,
+   "low": 57.6,
+   "seconds": 29.7,
+   "cpu": 18,
+   "gpu": 90,
+   "ram": 6.2
+  }
+ ]
+}
