@@ -91,6 +91,8 @@ article h3 { display: flex; align-items: center; gap: .6rem; }
 article svg { width: 1.4rem; height: 1.4rem; color: var(--warm); flex: none; }
 .os { gap: 1rem; }
 .then { margin-top: 1.5rem; font-size: 1.2rem; }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 5vw, 4rem); }
+.faq p { color: var(--muted); }
 .community { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #7068a8; border-radius: 12px; background: linear-gradient(145deg, #29243d, #1b1828); }
 .community h2 { margin-bottom: .5rem; }
 .community .discord { background: #4a4380; padding: .8rem 1.3rem; }
@@ -117,6 +119,6 @@ footer p { margin-bottom: .5rem; max-width: 52rem; }
   .dl { flex-direction: column; gap: .75rem; }
   .dl::before { display: none; }
   .play { flex: none; }
-  .three, .pages { grid-template-columns: minmax(0, 1fr); }
+  .three, .pages, .faq { grid-template-columns: minmax(0, 1fr); }
   .community { flex-direction: column; align-items: stretch; }
 }
