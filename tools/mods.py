@@ -27,10 +27,10 @@ KINDS = {
     "speed": ("Performance", ["boost", "bench", "sweep", "fps"]),
     "map": ("Maps", ["map", "compass", "floor"]),
     "party": ("Players", ["party", "friend", "online", "social", "chat", "ping"]),
-    "hero": ("Heroes", ["hero", "weapon", "ascension", "loadout", "pet", "record"]),
+    "hero": ("Heroes", ["hero", "weapon", "ascension", "loadout", "pet", "record", "skin"]),
     "loot": ("Loot", ["loot", "chest", "gift", "inventory"]),
     "time": ("Time savers", ["quick", "instant", "restart", "afk"]),
-    "screen": ("Interface", ["screen", "display", "hud", "popup", "menu", "settings", "health", "timer", "cooldown"]),
+    "screen": ("Interface", ["screen", "display", "hud", "popup", "menu", "settings", "health", "timer", "cooldown", "hitbox", "proximity"]),
     "other": ("Other", [""]),
 }
 
