@@ -19,7 +19,7 @@ For the two to compare:
 ## Linux
 
     python3 tools/versus/linux.py setup      # what to set, once
-    python3 tools/versus/linux.py official   # then drh, official, drh
+    python3 tools/versus/linux.py official   # then drh V21, official, drh V21
 
 ## Windows
 
@@ -28,12 +28,16 @@ to start without mods: `--mods-dir C:\no-mods` in the launcher's Extra
 arguments. From a PowerShell started as administrator, in the first folder:
 
     powershell -ExecutionPolicy Bypass -File windows.ps1 official
-    powershell -ExecutionPolicy Bypass -File windows.ps1 drh
+    powershell -ExecutionPolicy Bypass -File windows.ps1 drh V21
 
 It downloads PresentMon once, and checks it. In a virtual machine without a
 graphics card, PresentMon sees no frame.
 
 ## Results
+
+The mean can hide an uneven game: in the town, the official one draws frames of
+2 ms with one of 16 to 25 ms 24 times a second, at the pace of its animations.
+The 1% low, the rate that 99% of the frames keep to, shows it.
 
 Each pass leaves a file in `results/`. Bring them all here, then:
 

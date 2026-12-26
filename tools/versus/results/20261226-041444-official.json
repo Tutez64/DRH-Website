@@ -1,0 +1,26 @@
+{
+ "machine": "desktop",
+ "system": "Linux",
+ "game": "official",
+ "version": "",
+ "scenes": [
+  {
+   "scene": "town",
+   "fps": 223.8,
+   "low": 41.4,
+   "seconds": 29.6
+  },
+  {
+   "scene": "still",
+   "fps": 202.3,
+   "low": 144.1,
+   "seconds": 29.8
+  },
+  {
+   "scene": "fight",
+   "fps": 126.5,
+   "low": 72.4,
+   "seconds": 30.0
+  }
+ ]
+}

@@ -3,8 +3,8 @@
 scenes, on Linux, with MangoHud. See README.md.
 
     python3 tools/versus/linux.py setup           what to set, once
-    python3 tools/versus/linux.py drh             a pass, the game being open
-    python3 tools/versus/linux.py official
+    python3 tools/versus/linux.py official        a pass, the game being open
+    python3 tools/versus/linux.py drh V21         the same, with DRH's version
     python3 tools/versus/linux.py table           what was measured, everywhere
 """
 import csv
@@ -19,7 +19,6 @@ RESULTS = HERE / "results"
 WORK = Path.home() / ".cache" / "drh-versus"
 SECONDS = 30
 SCENES = json.loads((HERE / "scenes.json").read_text())
-GAMES = ("official", "drh")
 
 
 def stats(times):
@@ -61,7 +60,7 @@ and in Extra arguments, for it to start without your mods, which stay as they ar
 Take all of it out once done.""")
 
 
-def measure(game):
+def measure(game, version):
     if not (WORK / "MangoHud.conf").is_file():
         sys.exit("Run it with `setup` first.")
     kept = []
@@ -89,34 +88,37 @@ def measure(game):
     system = input("System (Linux): ").strip() or "Linux"
     RESULTS.mkdir(exist_ok=True)
     out = RESULTS / f"{time.strftime('%Y%m%d-%H%M%S')}-{game}.json"
-    out.write_text(json.dumps({"machine": machine, "system": system, "game": game, "scenes": kept}, indent=1) + "\n")
+    out.write_text(json.dumps({"machine": machine, "system": system, "game": game, "version": version, "scenes": kept}, indent=1) + "\n")
     print(f"Kept in {out}")
 
 
 def table():
-    rows = {}
+    """Each version of DRH against the official game, scene by scene."""
+    runs = {}
     for file in sorted(RESULTS.glob("*.json")):
         run = json.loads(file.read_text(encoding="utf-8-sig"))
         for scene in run["scenes"]:
-            key = (run["machine"], run["system"], scene["scene"])
-            rows.setdefault(key, {}).setdefault(run["game"], []).append(scene)
-    mean = lambda runs, what: sum(run[what] for run in runs) / len(runs)
-    print(f"{'machine':14}{'system':10}{'scene':10}{'official':>16}{'DRH':>16}{'times':>8}")
-    for (machine, system, scene), games in sorted(rows.items()):
-        cells = [f"{mean(games[g], 'fps'):.0f} ({mean(games[g], 'low'):.0f}) x{len(games[g])}" if g in games else "-" for g in GAMES]
-        ratio = f"{mean(games['drh'], 'fps') / mean(games['official'], 'fps'):.1f}x" if len(games) == 2 else ""
-        held = " held to a rate" if any("capped" in run for runs in games.values() for run in runs) else ""
-        print(f"{machine:14}{system:10}{scene:10}{cells[0]:>16}{cells[1]:>16}{ratio:>8}{held}")
-    print("\nMean FPS (1% low) x passes")
+            place = runs.setdefault((run["machine"], run["system"], scene["scene"]), {})
+            place.setdefault("official" if run["game"] == "official" else run["version"], []).append(scene)
+    mean = lambda passes, what: sum(one[what] for one in passes) / len(passes)
+    order = [scene["id"] for scene in SCENES]
+    print(f"{'machine':12}{'system':9}{'scene':7}{'game':16}{'FPS':>6}{'':>7}{'1% low':>8}{'':>7}{'passes':>8}")
+    for (machine, system, scene), games in sorted(runs.items(), key=lambda item: (item[0][:2], order.index(item[0][2]))):
+        base = games.get("official")
+        for game in sorted(games, key=lambda name: (name != "official", name)):
+            passes = games[game]
+            times = lambda what: f"{mean(passes, what) / mean(base, what):.1f}x" if base and game != "official" else ""
+            held = "  held to a rate" if any("capped" in one for one in passes) else ""
+            print(f"{machine:12}{system:9}{scene:7}{game:16}{mean(passes, 'fps'):>6.0f}{times('fps'):>7}{mean(passes, 'low'):>8.0f}{times('low'):>7}{len(passes):>8}{held}")
 
 
 if __name__ == "__main__":
-    command = sys.argv[1] if len(sys.argv) == 2 else ""
+    command, version = (sys.argv[1:] + ["", ""])[:2]
     if command == "setup":
         setup()
     elif command == "table":
         table()
-    elif command in GAMES:
-        measure(command)
+    elif command == "official" or (command == "drh" and version):
+        measure(command, version)
     else:
         sys.exit(__doc__)

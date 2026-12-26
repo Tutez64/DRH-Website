@@ -2,14 +2,16 @@
 # scenes, on Windows, with PresentMon. See README.md. From a PowerShell started
 # as administrator, which PresentMon needs:
 #
-#   powershell -ExecutionPolicy Bypass -File windows.ps1 drh
 #   powershell -ExecutionPolicy Bypass -File windows.ps1 official
+#   powershell -ExecutionPolicy Bypass -File windows.ps1 drh V21
 param(
     [Parameter(Mandatory)][ValidateSet('drh', 'official')][string]$Game,
+    [string]$Version = '',
     [int]$Seconds = 30,
     [string]$Process = @{ drh = 'Dungeon Rampage Haxe.exe'; official = 'DungeonRampage.exe' }[$Game]
 )
 $ErrorActionPreference = 'Stop'
+if ($Game -eq 'drh' -and -not $Version) { throw 'Say which version of DRH: windows.ps1 drh V21' }
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $culture = [Globalization.CultureInfo]::InvariantCulture
 
@@ -47,5 +49,5 @@ $machine = Read-Host "`nThis computer, in a few words (desktop, laptop...)"
 $results = Join-Path $here 'results'
 New-Item -ItemType Directory -Force $results | Out-Null
 $out = Join-Path $results "$(Get-Date -Format 'yyyyMMdd-HHmmss')-$Game.json"
-[ordered]@{ machine = $machine; system = 'Windows'; game = $Game; scenes = $kept } | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $out
+[ordered]@{ machine = $machine; system = 'Windows'; game = $Game; version = $Version; scenes = $kept } | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $out
 Write-Host "Kept in $out"
