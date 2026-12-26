@@ -78,6 +78,10 @@ main > .wrap + .wrap { padding-top: 0; }
 .why h3 { color: var(--warm); font-size: 1.35rem; }
 .why p { font-size: 1.125rem; }
 
+.watch { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; color: var(--muted); }
+.watch .button { display: inline-flex; align-items: center; gap: .6rem; margin: 0; }
+.watch svg { width: 1.2rem; height: 1.2rem; color: var(--warm); }
+
 .band { border-block: 1px solid var(--divider); background: radial-gradient(38rem 30rem at 100% 0, #f07a3733, transparent), radial-gradient(38rem 30rem at 0 100%, #b8322359, transparent), var(--side); }
 .mods { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .mods h2 { margin-bottom: 1rem; }
