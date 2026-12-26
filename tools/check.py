@@ -8,7 +8,8 @@ repositories, which change without a commit here.
   its page;
 - the download buttons link to files, not to the releases page they fall back
   to when GitHub did not answer;
-- nothing is loaded from another origin, and no script but docs.js;
+- nothing is loaded from another origin, but for the home page's video once
+  asked for, and no script but docs.js;
 - the home page keeps to the README's budget.
 """
 import gzip
@@ -27,7 +28,7 @@ FIRST_LOAD, WHOLE_PAGE = 50_000, 110_000
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
-        self.ids, self.links, self.loaded, self.lazy = set(), [], [], []
+        self.ids, self.links, self.loaded, self.lazy, self.frames = set(), [], [], [], []
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
@@ -40,6 +41,8 @@ class Page(HTMLParser):
             (self.lazy if attrs.get("loading") == "lazy" else self.loaded).append(attrs["src"])
         elif tag == "source":
             self.lazy.append(attrs["srcset"])
+        elif tag == "iframe":
+            self.frames.append((attrs.get("src", ""), attrs.get("loading")))
         elif tag == "script":
             self.loaded.append(attrs.get("src", "an inline script"))
         elif tag == "link" and "href" in attrs:
@@ -70,6 +73,10 @@ for url, page in pages.items():
             problems.append(f"{url}: {link} leads nowhere")
         elif target and anchor and anchor not in target.ids:
             problems.append(f"{url}: {link}: no such section")
+    for src, loading in page.frames:
+        # In a closed <details>, a lazy frame loads once it is opened.
+        if url != "/" or not src.startswith("https://www.youtube-nocookie.com/embed/") or loading != "lazy":
+            problems.append(f"{url}: frames {src}")
     for loaded in page.loaded + page.lazy + re.findall(r"url\(([^)#]+)\)", texts[url]):
         if not loaded.startswith("/") or not (PUBLIC / loaded.lstrip("/")).is_file():
             problems.append(f"{url}: loads {loaded}, not a file of the site")

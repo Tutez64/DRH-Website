@@ -78,9 +78,16 @@ main > .wrap + .wrap { padding-top: 0; }
 .why h3 { color: var(--warm); font-size: 1.35rem; }
 .why p { font-size: 1.125rem; }
 
-.watch { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; color: var(--muted); }
+.watch { margin: 2rem 0 .75rem; }
 .watch .button { display: inline-flex; align-items: center; gap: .6rem; margin: 0; }
 .watch svg { width: 1.2rem; height: 1.2rem; color: var(--warm); }
+.watch summary { width: fit-content; cursor: pointer; list-style: none; }
+.watch summary::-webkit-details-marker { display: none; }
+/* Closing it would hide the video and leave its sound: it stays open. */
+.watch[open] summary { display: none; }
+.watch iframe { display: block; width: min(100%, (100vh - 11rem) * 16 / 9); aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 10px; }
+.why .about { color: var(--muted); font-size: 1.0625rem; }
+.small { display: none; }
 
 .band { border-block: 1px solid var(--divider); background: radial-gradient(38rem 30rem at 100% 0, #f07a3733, transparent), radial-gradient(38rem 30rem at 0 100%, #b8322359, transparent), var(--side); }
 .mods { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
@@ -113,6 +120,8 @@ footer { padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--divider); ba
 footer p { margin-bottom: .5rem; max-width: 52rem; }
 
 @media (max-width: 60rem) {
+  .large { display: none; }
+  .small { display: block; }
   .mods { grid-template-columns: minmax(0, 1fr); }
   .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
