@@ -51,7 +51,7 @@ def setup():
   FPS Unlimited, V-Sync off, the same resolution and window mode, Quality.
 
 Official game, in Steam > Properties > Launch options:
-  MANGOHUD=1 MANGOHUD_CONFIGFILE={conf} %command%
+  MANGOHUD=1 MANGOHUD_CONFIGFILE={conf} DISABLE_LSFG=1 DISABLE_VKBASALT=1 %command%
 
 DRH, in DRH Launcher > Options > Pre-launch command:
   MANGOHUD_CONFIGFILE={conf} mangohud --dlsym
