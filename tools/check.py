@@ -6,6 +6,7 @@ repositories, which change without a commit here.
 
 - every link and anchor inside the site leads somewhere, and every mod has
   its page;
+- the sitemap lists every page but those that ask not to be indexed;
 - the download pages start the download of a file of the launcher's release;
 - nothing is loaded from another origin, but for the home page's video once
   asked for, and no script but
@@ -86,6 +87,11 @@ for url, page in pages.items():
 for mod in json.loads((ROOT / "mods.json").read_text())["mods"]:
     if f"/mods/{mod['id']}/" not in pages:
         problems.append(f"/mods/{mod['id']}/ was not built")
+
+listed = {url.removeprefix(BASE) for url in re.findall(r"<loc>([^<]+)", (PUBLIC / "sitemap.xml").read_text())}
+shown = {url for url, text in texts.items() if "noindex" not in text and url != "/404.html"}
+for url in listed ^ shown:
+    problems.append(f"{url}: only one of the sitemap and the page itself asks to be indexed")
 
 home = pages["/"]
 for system, end in (("windows", ".exe"), ("linux", ".AppImage"), ("macos", ".dmg")):
