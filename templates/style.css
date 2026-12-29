@@ -72,6 +72,8 @@ h1 { font-size: clamp(1.55rem, 5.2vw, 2.3rem); text-transform: uppercase; }
 .get-it { flex-basis: 20rem; padding-block: 1.05rem 1rem; font-size: 1.6rem; }
 .get-it small { font-size: 1rem; }
 .others { margin: .9rem 0 0; text-align: center; font-size: .95rem; }
+/* On a computer, its place is kept until download.js shows it: the card would grow. */
+@media (hover: hover) and (pointer: fine) { .others[hidden] { display: block; visibility: hidden; } }
 .others + .status { margin-top: 1.3rem; }
 .play:hover { background: var(--play-hover); box-shadow: 0 4px 26px #f07a3794; color: var(--on-accent); }
 .play:active { background: var(--play-pressed); box-shadow: none; }
