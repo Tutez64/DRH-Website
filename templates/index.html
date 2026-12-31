@@ -45,10 +45,10 @@
   {# Where there is room, the player opens in the page, and loads on the click alone. On a phone, the link opens YouTube's own. #}
   <details class="watch large">
     <summary><span class="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12Z"/></svg>Watch gameplay</span></summary>
-    <iframe src="https://www.youtube-nocookie.com/embed/mdzr1VVwid0?autoplay=1" title="Dungeon Rampage Haxe gameplay, on YouTube" loading="lazy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ config.extra.video }}?autoplay=1" title="Dungeon Rampage Haxe gameplay, on YouTube" loading="lazy" allow="autoplay; fullscreen; picture-in-picture"></iframe>
   </details>
-  <p class="watch small"><a class="button" href="{{ config.extra.video }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12Z"/></svg>Watch gameplay</a></p>
-  <p class="about">Half an hour in Battleheim with a few mods, on <a href="{{ config.extra.video }}" target="_blank" rel="noopener">YouTube</a>.</p>
+  <p class="watch small"><a class="button" href="https://www.youtube.com/watch?v={{ config.extra.video }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12Z"/></svg>Watch gameplay</a></p>
+  <p class="about">An Arena speedrun, floor 55 in under 24 minutes, with mods, on <a href="https://www.youtube.com/watch?v={{ config.extra.video }}" target="_blank" rel="noopener">YouTube</a>.</p>
 </section>
 
 <section class="band" id="mods">
